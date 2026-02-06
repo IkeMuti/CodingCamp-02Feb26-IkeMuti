@@ -3,9 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Todo List - Ike Muti</title>
+
+    <!-- CSS External -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>- Todo List -</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="input-group">
+                    <input type="text" id="todo-input" placeholder="Add a task..." class="input-field">
+                    <input type="date" id="todo-date" class="input-field">
+                </div>
+                <button class="btn-add" onclick="addTodo()">
+                    <span class="plus-icon">+</span>
+                </button>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="action-bar">
+                <div class="filter-section">
+                    <label for="filter-todos" class="filter-label">FILTER</label>
+                    <select id="filter-todos" class="filter-select" onchange="filterTodos()">
+                        <option value="all">All</option>
+                        <option value="completed">Completed</option>
+                        <option value="uncompleted">Uncompleted</option>
+                    </select>
+                </div>
+                <button class="btn-reset" onclick="deleteAllTodos()">RESET ALL</button>
+            </div>
+
+            <!-- Todo Table -->
+            <div class="table-container">
+                <table class="todo-table" id="todo-table">
+                    <thead>
+                        <tr>
+                            <th>NAME</th>
+                            <th>DUE DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="todo-list">
+                        <tr class="no-tasks">
+                            <td colspan="4">No task found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Ike's Todo List</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript External -->
+    <script src="js/script.js"></script>
 </body>
 </html>
