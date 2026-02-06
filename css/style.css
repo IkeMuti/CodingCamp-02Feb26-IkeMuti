@@ -1,0 +1,348 @@
+* {
+    font-family: 'Courier New', Courier, monospace;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 20px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 32px;
+    font-weight: 600;
+    color: #e0e0e0;
+    letter-spacing: 1px;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Input Section */
+.input-section {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+}
+
+.input-group {
+    flex: 1;
+    display: flex;
+    gap: 10px;
+}
+
+.input-field {
+    padding: 12px 16px;
+    background-color: #2a2a3e;
+    border: 1px solid #404050;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    flex: 1;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #ff1493;
+    background-color: #333348;
+    box-shadow: 0 0 8px rgba(255, 20, 147, 0.3);
+}
+
+.input-field::placeholder {
+    color: #808090;
+}
+
+/* Add Button */
+.btn-add {
+    width: 48px;
+    height: 48px;
+    background-color: #ff1493;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 20, 147, 0.3);
+}
+
+.btn-add:hover {
+    background-color: #ff1493;
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(255, 20, 147, 0.4);
+}
+
+.btn-add:active {
+    transform: scale(0.98);
+}
+
+.plus-icon {
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* Action Bar */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background-color: #1f1f2e;
+    border-radius: 8px;
+    border: 1px solid #404050;
+}
+
+.filter-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #b0b0c0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.filter-select {
+    padding: 8px 12px;
+    background-color: #2a2a3e;
+    border: 1px solid #404050;
+    border-radius: 6px;
+    color: #e0e0e0;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-select:hover {
+    border-color: #ff1493;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: #ff1493;
+}
+
+/* Reset Button */
+.btn-reset {
+    padding: 8px 16px;
+    background-color: #ff1493;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-reset:hover {
+    background-color: #ff1493;
+    box-shadow: 0 4px 12px rgba(255, 20, 147, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn-reset:active {
+    transform: translateY(0);
+}
+
+/* Table Container */
+.table-container {
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid #404050;
+    border-radius: 8px;
+    background-color: #1f1f2e;
+}
+
+.table-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #2a2a3e;
+    border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #ff1493;
+    border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #ff1493;
+}
+
+/* Table */
+.todo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.todo-table thead {
+    background-color: #2a2a3e;
+    border-bottom: 2px solid #ff1493;
+    position: sticky;
+    top: 0;
+}
+
+.todo-table th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    color: #ff1493;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 12px;
+}
+
+.todo-table tbody tr {
+    border-bottom: 1px solid #404050;
+    transition: background-color 0.2s ease;
+}
+
+.todo-table tbody tr:hover {
+    background-color: #2a2a3e;
+}
+
+.todo-table td {
+    padding: 14px 16px;
+    color: #e0e0e0;
+}
+
+/* No Tasks Message */
+.no-tasks td {
+    text-align: center;
+    padding: 40px 16px !important;
+    color: #808090;
+    font-style: italic;
+}
+
+/* Status Badge */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-completed {
+    background-color: rgba(76, 175, 80, 0.2);
+    color: #4caf50;
+}
+
+.status-pending {
+    background-color: rgba(255, 152, 0, 0.2);
+    color: #ff9800;
+}
+
+/* Action Buttons */
+.btn-action {
+    padding: 6px 10px;
+    margin-right: 6px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.btn-complete {
+    background-color: #4caf50;
+    color: white;
+}
+
+.btn-complete:hover {
+    background-color: #45a049;
+}
+
+.btn-delete {
+    background-color: #ff6b6b;
+    color: white;
+}
+
+.btn-delete:hover {
+    background-color: #ff5252;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #404050;
+    font-size: 12px;
+    color: #808090;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .input-field {
+        width: 100%;
+    }
+
+    .action-bar {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+    }
+
+    .filter-section {
+        justify-content: space-between;
+    }
+
+    .todo-table th,
+    .todo-table td {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+}
